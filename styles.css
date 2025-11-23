@@ -1,0 +1,60 @@
+:root{
+  --bg:#f3f4f6;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --user:#dcf8c6;
+  --danger:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#eaf2ff 60%);
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.app{
+  width:100%;
+  max-width:700px;
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 6px 24px rgba(2,6,23,0.08);
+  overflow:hidden;
+}
+.app-header{
+  padding:16px 20px;
+  border-bottom:1px solid #eef2ff;
+  background:linear-gradient(90deg,#ffffff, #fbfdff);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.app-header h1{margin:0;font-size:18px}
+.conn-status{margin-left:auto;font-size:13px;padding:6px 10px;border-radius:8px;background:#fff6; color:var(--muted);border:1px solid #eef2ff}
+.conn-status.connected{background:#ecfdf5;color:#065f46;border-color:#bbf7d0}
+.conn-status.disconnected{background:#fff7f7;color:var(--danger);border-color:#fecaca}
+.chat-container{flex:1;overflow:auto;padding:18px}
+.messages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.messages li{max-width:80%;display:inline-block;padding:10px 12px;border-radius:12px;line-height:1.3}
+.messages li.meta{font-size:12px;color:var(--muted);padding:6px 0;border-radius:0}
+.messages li.user{margin-left:auto;background:var(--user)}
+.messages li.bot{margin-right:auto;background:#ffffff;border:1px solid #eef2ff}
+.messages li.time{font-size:11px;color:var(--muted);margin-top:4px}
+.composer{display:flex;padding:12px;border-top:1px solid #eef2ff;gap:8px;background:#fcfeff}
+.message-input{flex:1;padding:10px 12px;border:1px solid #e6eefc;border-radius:8px;font-size:14px}
+.send-btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+.send-btn:active{transform:translateY(1px)}
+.typing{opacity:0.7;font-style:italic}
+
+@media (max-width:420px){
+  .app{height:94vh;padding:0;margin:0;border-radius:8px}
+  .app-header h1{font-size:16px}
+}
